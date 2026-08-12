@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MotorHub | Premium Motor Sales</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #111827;
+        --accent: #ff6b35;
+        --surface: #f8fafc;
+        --text: #e5e7eb;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #020617, #0f172a 50%, #1f2937);
+        color: var(--text);
+      }
+      .navbar {
+        background: rgba(2, 6, 23, 0.92) !important;
+        backdrop-filter: blur(12px);
+      }
+      .hero {
+        background: linear-gradient(90deg, rgba(255,107,53,0.15), rgba(2,6,23,0.6));
+        border-radius: 24px;
+        padding: 3rem;
+        border: 1px solid rgba(255,255,255,0.12);
+      }
+      .card {
+        border: none;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.06);
+        color: white;
+      }
+      .product-card img {
+        height: 220px;
+        object-fit: cover;
+        border-radius: 16px;
+      }
+      .btn-accent {
+        background: var(--accent);
+        border: none;
+        color: white;
+      }
+      .btn-accent:hover {
+        background: #ff834c;
+        color: white;
+      }
+      .section-title {
+        color: #fbbf24;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 0.82rem;
+      }
+      .badge-soft {
+        background: rgba(255,107,53,0.18);
+        color: #ffb38a;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">MotorHub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+            <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+            <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+            <li class="nav-item"><a class="nav-link" href="cart.html">Cart <span id="cart-count" class="badge badge-soft">0</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <section class="hero shadow-lg">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <p class="section-title mb-2">Modern motor sales platform</p>
+            <h1 class="display-5 fw-bold mb-3">Ride the future with premium performance machines.</h1>
+            <p class="lead text-light-emphasis">Browse top-tier motorcycles, compare features, save your favorites, and complete your purchase with confidence.</p>
+            <div class="d-flex gap-3 flex-wrap mt-4">
+              <a class="btn btn-accent btn-lg" href="#inventory">Shop Inventory</a>
+              <a class="btn btn-outline-light btn-lg" href="contact.html">Talk to Sales</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="card p-4">
+              <h4 class="fw-bold">Why riders choose MotorHub</h4>
+              <ul class="mt-3 mb-0">
+                <li>Certified motors with warranty support</li>
+                <li>Flexible financing and trade-in offers</li>
+                <li>Fast delivery and expert guidance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-5" id="inventory">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <p class="section-title mb-1">Featured classics</p>
+            <h2 class="h3 fw-bold">Top picks for your next upgrade</h2>
+          </div>
+          <a class="btn btn-outline-light" href="cart.html">View Cart</a>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="card product-card h-100 p-3">
+              <img src="https://www.cycleworld.com/resizer/XQP1KJ7zZVY-NlKlxHv9ezFxLnc=/arc-photo-octane/arc3-prod/public/A25E4DK5IK3A6VDPETJHSSMHXY.jpg" alt="BMW S1000RR" />
+              <div class="card-body">
+                <span class="badge badge-soft">New arrival</span>
+                <h5 class="card-title mt-2">BMW S1000RR</h5>
+                <p class="text-light-emphasis">A razor-sharp superbike with race-bred performance and premium electronics.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <strong>$18,500</strong>
+                  <button class="btn btn-accent add-to-cart" data-name="BMW S1000RR" data-price="18500">Add to cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card product-card h-100 p-3">
+              <img src="https://vuongkhangmotor.com/upload/product/fdce965d01328c6cd52339-3679.jpg" alt="Kawasaki Z1000" />
+              <div class="card-body">
+                <span class="badge badge-soft">Street legend</span>
+                <h5 class="card-title mt-2">Kawasaki Z1000</h5>
+                <p class="text-light-emphasis">Aggressive naked styling with strong torque and a bold city presence.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <strong>$12,800</strong>
+                  <button class="btn btn-accent add-to-cart" data-name="Kawasaki Z1000" data-price="12800">Add to cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card product-card h-100 p-3">
+              <img src="https://motosaigon.vn/wp-content/uploads/2020/05/cbr600rr-r-2021.jpg" alt="Honda CBR600RR" />
+              <div class="card-body">
+                <span class="badge badge-soft">Limited stock</span>
+                <h5 class="card-title mt-2">Honda CBR600RR</h5>
+                <p class="text-light-emphasis">A lightweight sport machine that delivers sharp handling and confidence.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <strong>$11,200</strong>
+                  <button class="btn btn-accent add-to-cart" data-name="Honda CBR600RR" data-price="11200">Add to cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card product-card h-100 p-3">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPT3bCgw2AV-A2eIHKVqnCd_c7GnBFxCVGlgqEIrSS4FDTWlMThTXm_8E&s=10" alt="Ducati Streetfighter V4" />
+              <div class="card-body">
+                <span class="badge badge-soft">Best seller</span>
+                <h5 class="card-title mt-2">Ducati Streetfighter V4</h5>
+                <p class="text-light-emphasis">A muscular streetfighter with exhilarating power and striking design.</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <strong>$22,900</strong>
+                  <button class="btn btn-accent add-to-cart" data-name="Ducati Streetfighter V4" data-price="22900">Add to cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-5 row g-4">
+        <div class="col-lg-6">
+          <div class="card p-4 h-100">
+            <p class="section-title mb-2">Customer promise</p>
+            <h3 class="fw-bold">We make your buying experience effortless.</h3>
+            <p class="text-light-emphasis">From discovery to delivery, our team keeps your order moving with updates and expert support.</p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card p-4 h-100">
+            <p class="section-title mb-2">Stay informed</p>
+            <h3 class="fw-bold">Your account follows you across every visit.</h3>
+            <p class="text-light-emphasis">Create an account to save your preferences, manage your profile, and keep your cart ready.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function getCart() {
+        return JSON.parse(localStorage.getItem("motorhub_cart") || "[]");
+      }
+      function saveCart(cart) {
+        localStorage.setItem("motorhub_cart", JSON.stringify(cart));
+      }
+      function updateCartBadge() {
+        const cart = getCart();
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const badge = document.getElementById("cart-count");
+        if (badge) badge.textContent = count;
+      }
+      function addToCart(name, price) {
+        const cart = getCart();
+        const existing = cart.find((item) => item.name === name);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ name, price, quantity: 1 });
+        }
+        saveCart(cart);
+        updateCartBadge();
+        const toast = document.createElement("div");
+        toast.className = "position-fixed bottom-0 end-0 p-3";
+        toast.innerHTML = `<div class="toast show" role="status"><div class="toast-body">${name} added to your cart.</div></div>`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 1800);
+      }
+      document.querySelectorAll(".add-to-cart").forEach((button) => {
+        button.addEventListener("click", () => addToCart(button.dataset.name, Number(button.dataset.price)));
+      });
+      updateCartBadge();
+    </script>
+  </body>
+</html>

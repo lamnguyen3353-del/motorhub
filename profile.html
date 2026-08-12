@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | MotorHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #020617, #172033);
+        color: white;
+      }
+      .navbar {
+        background: rgba(2, 6, 23, 0.95) !important;
+      }
+      .card {
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.14);
+        border-radius: 20px;
+      }
+      .btn-accent {
+        background: #ff6b35;
+        color: white;
+        border: none;
+      }
+      .btn-accent:hover {
+        background: #ff834c;
+        color: white;
+      }
+      .form-control, .form-select {
+        background: rgba(255,255,255,0.08);
+        color: white;
+        border: 1px solid rgba(255,255,255,0.16);
+      }
+      .form-control::placeholder {
+        color: #cbd5e1;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">MotorHub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+            <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+            <li class="nav-item"><a class="nav-link active" href="profile.html">Profile</a></li>
+            <li class="nav-item"><a class="nav-link" href="cart.html">Cart <span id="cart-count" class="badge bg-light text-dark">0</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card p-4">
+            <h2 class="fw-bold mb-3">Your account</h2>
+            <p class="text-light-emphasis">Update your personal information and preferences.</p>
+            <div class="mt-3">
+              <p class="mb-1"><strong>Name:</strong> <span id="displayName">-</span></p>
+              <p class="mb-1"><strong>Email:</strong> <span id="displayEmail">-</span></p>
+              <p class="mb-1"><strong>Phone:</strong> <span id="displayPhone">-</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="card p-4">
+            <h3 class="fw-bold mb-3">Edit profile</h3>
+            <form id="profileForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full name</label>
+                  <input type="text" class="form-control" id="fullName" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Phone number</label>
+                  <input type="tel" class="form-control" id="phone" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Email address</label>
+                  <input type="email" class="form-control" id="email" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Address</label>
+                  <input type="text" class="form-control" id="address" placeholder="Your delivery address" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Preference</label>
+                  <select class="form-select" id="preference">
+                    <option value="Sport">Sport</option>
+                    <option value="Cruiser">Cruiser</option>
+                    <option value="Electric">Electric</option>
+                    <option value="Adventure">Adventure</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-accent" type="submit">Save changes</button>
+                </div>
+              </div>
+            </form>
+            <div id="profileMessage" class="alert alert-success mt-3 d-none"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function getCart() {
+        return JSON.parse(localStorage.getItem("motorhub_cart") || "[]");
+      }
+      function updateCartBadge() {
+        const cart = getCart();
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const badge = document.getElementById("cart-count");
+        if (badge) badge.textContent = count;
+      }
+      function loadProfile() {
+        const currentUser = JSON.parse(localStorage.getItem("motorhub_current_user") || "null");
+        if (!currentUser) {
+          window.location.href = "login.html";
+          return;
+        }
+        document.getElementById("fullName").value = currentUser.fullName || "";
+        document.getElementById("phone").value = currentUser.phone || "";
+        document.getElementById("email").value = currentUser.email || "";
+        document.getElementById("address").value = currentUser.address || "";
+        document.getElementById("preference").value = currentUser.preference || "Sport";
+        document.getElementById("displayName").textContent = currentUser.fullName || "-";
+        document.getElementById("displayEmail").textContent = currentUser.email || "-";
+        document.getElementById("displayPhone").textContent = currentUser.phone || "-";
+      }
+      document.getElementById("profileForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const updatedUser = {
+          fullName: document.getElementById("fullName").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          address: document.getElementById("address").value.trim(),
+          preference: document.getElementById("preference").value,
+          password: JSON.parse(localStorage.getItem("motorhub_current_user") || "null").password || ""
+        };
+        const users = JSON.parse(localStorage.getItem("motorhub_users") || "[]");
+        const index = users.findIndex((user) => user.email === updatedUser.email || user.email === JSON.parse(localStorage.getItem("motorhub_current_user") || "null").email);
+        if (index >= 0) {
+          users[index] = { ...users[index], ...updatedUser };
+          localStorage.setItem("motorhub_users", JSON.stringify(users));
+        }
+        localStorage.setItem("motorhub_current_user", JSON.stringify(updatedUser));
+        document.getElementById("displayName").textContent = updatedUser.fullName;
+        document.getElementById("displayEmail").textContent = updatedUser.email;
+        document.getElementById("displayPhone").textContent = updatedUser.phone;
+        const messageBox = document.getElementById("profileMessage");
+        messageBox.className = "alert alert-success mt-3";
+        messageBox.textContent = "Profile updated successfully.";
+        messageBox.classList.remove("d-none");
+      });
+      loadProfile();
+      updateCartBadge();
+    </script>
+  </body>
+</html>
